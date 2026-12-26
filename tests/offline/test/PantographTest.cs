@@ -126,7 +126,8 @@ public static class PantographTest
         Sys.RaisesAll = s.RaisesAll;
         int pages = 0;
         Sys.TrainsChanged = () => pages++;
-        Check("A new player gets the mod switched on for all trains", s.Enabled && s.NewTrains && s.RaisesAll(new TrainInfo("Any train")));
+        Check("A new player gets only the author's trains", s.Enabled && !s.NewTrains && !s.RaisesAll(new TrainInfo("Any train"))
+            && new[] { "E1000PP Real 6car v33-GandC", "EMU3000ED Real 8car-Claude", "EMU900 10car" }.All(name => s.RaisesAll(new TrainInfo(name))));
         s.Enabled = false; Sys.ApplyAgain();
 
         var T = TrackTypes.Train;
@@ -176,6 +177,8 @@ public static class PantographTest
         Check("The options page is told once about the trains", pages == 1, pages.ToString());
 
         s.Enabled = true; Apply();
+        Check("On: only the author's train changes at first", Up(pp) == "U---U" && Up(emu) == "--U---", Up(pp) + " " + Up(emu));
+        s.Choose(Train("OtherEMU"), true); Apply();
         Check("On: running trains change at once", Up(pp) == "U---U" && Up(emu) == "--U-U-", Up(pp) + " " + Up(emu));
         Decide();
         Check("On: game's own decision, E1000 all up", Up(pp) == "U---U", Up(pp));
@@ -206,15 +209,16 @@ public static class PantographTest
         Check("Main switch on again: same choice as before", Up(pp) == "U---U" && Up(emu) == "-U----", Up(pp) + " " + Up(emu));
 
         // Save and read the settings with the game's own JSON code.
+        s.Choose(Train(PP), false); s.Choose(Train("OtherEMU"), true);
         string json = JSON.Dump(s);
         Console.WriteLine(json);
         var read = new PantographSettings(mod, Sys); object target = read;
         JSON.WriteInto(JSON.Load(json), ref target);
-        Check("Settings survive a restart", read.Enabled && read.NewTrains && read.IsOn(Train(PP)) && !read.IsOn(Train("OtherEMU")));
+        Check("Settings survive a restart", read.Enabled && !read.NewTrains && !read.IsOn(Train(PP)) && read.IsOn(Train("OtherEMU")));
         Check("Settings file holds only the choices", ((ProxyObject)JSON.Load(json)).Count() == 4 && !json.Contains("AllO") && !json.Contains("Status"));
         target = read = new PantographSettings(mod, Sys);
-        JSON.WriteInto(JSON.Load("{ \"Mode\": \"SelectedTrains\", \"Added\": \"OtherEMU\", \"Removed\": \"\" }"), ref target);
-        Check("A file of version 0.1.0 is read without an error", read.Enabled && read.NewTrains);
+        JSON.WriteInto(JSON.Load("{ \"Mode\": \"SelectedTrains\", \"Added\": \"OtherEMU\", \"Removed\": \"" + PP + "\" }"), ref target);
+        Check("The choices of version 0.1.0 are kept", read.Enabled && !read.NewTrains && !read.IsOn(Train(PP)) && read.IsOn(Train("OtherEMU")));
 
         // Both buttons.
         s.ChooseAll(false); Apply();
@@ -222,7 +226,7 @@ public static class PantographTest
         s.Choose(Train("OtherEMU"), true); Apply();
         Check("All off, then one on", Up(pp) == "U----" && Up(emu) == "-U-U--", Up(pp) + " " + Up(emu));
         s.ChooseAll(true); Apply();
-        Check("Switch all on", Up(pp) == "U---U" && Up(emu) == "-U-U--" && s.TrainsOff == "", Up(pp) + " " + Up(emu));
+        Check("Switch all on", Up(pp) == "U---U" && Up(emu) == "-U-U--" && s.Added == "OtherEMU" && s.Removed == "", Up(pp) + " " + Up(emu));
 
         // A parked train has nothing up; changing the choice must not raise it.
         foreach (Entity v in Rig.Layout(pp)) { var t = E.GetComponentData<Train>(v); t.m_Flags &= ~VF.Pantograph; E.SetComponentData(v, t); }
@@ -233,20 +237,24 @@ public static class PantographTest
         s.Choose(Train("OtherEMU"), false); Apply();
         Entity late = Front("Late EMU", true, T, true, ppt); Frame();
         Entity lateTrain = Make(late, ppt, late); GameDecides(lateTrain);
-        Check("A new train starts with all up", Up(lateTrain) == "U-U", Up(lateTrain));
+        Check("A new train follows the base game at first", Up(lateTrain) == "U--", Up(lateTrain));
         Check("The options page is told about the new train", pages == 2 && Sys.Trains.Count == 3, pages.ToString());
-        s.ChangeNewTrains(false); Apply();
-        Check("New trains off: the list does not change", s.IsOn(Train(PP)) && s.IsOn(Train("Late EMU")) && !s.IsOn(Train("OtherEMU")), s.TrainsOn + " / " + s.TrainsOff);
+        Entity own = Front("EMU900 v2", true, T, true, ppt); Frame();
+        Entity ownTrain = Make(own, ppt, own); GameDecides(ownTrain);
+        Check("A new version of the author's train starts with all up", Up(ownTrain) == "U-U", Up(ownTrain));
+        s.ChangeNewTrains(true); Apply();
+        string Position() => string.Join(",", Sys.Trains.Where(s.IsOn).Select(t => t.Name)) + " / +" + s.Added + " -" + s.Removed;
+        Check("New trains on: the list does not change", Position() == PP + ",EMU900 v2 / + -Late EMU|OtherEMU", Position());
         Entity later = Front("Later EMU", true, T, true, ppt); Frame();
         Entity laterTrain = Make(later, ppt, later); GameDecides(laterTrain);
-        Check("New trains off: a new train follows the base game", Up(laterTrain) == "U--", Up(laterTrain));
-        s.ChangeNewTrains(true); Apply();
-        Check("New trains on again: the list does not change", s.IsOn(Train(PP)) && !s.IsOn(Train("Later EMU")) && !s.IsOn(Train("OtherEMU")), s.TrainsOn + " / " + s.TrainsOff);
+        Check("New trains on: a new train starts with all up", Up(laterTrain) == "U-U", Up(laterTrain));
 
         // A short version of OtherEMU that uses the same pantograph car.
         Entity shorter = Front("OtherEMU short", false, T, true, em, ep1, ep1); Frame();
         Check("Trains with a common pantograph car are linked", Train("OtherEMU").Linked.Single() == "OtherEMU short" && Train("OtherEMU short").Linked.Single() == "OtherEMU" && Train(PP).Linked.Count == 0);
         Check("Linked: the player's choice counts more than the start position", !s.IsOn(Train("OtherEMU short")) && !s.IsOn(Train("OtherEMU")));
+        s.ChangeNewTrains(false); Apply();
+        Check("New trains off again: the list does not change", Position() == PP + ",EMU900 v2,Later EMU / +Later EMU -", Position());
         s.Choose(Train("OtherEMU short"), true); Apply(); GameDecides(emu);
         Check("Linked: both switch together", s.IsOn(Train("OtherEMU")) && Up(emu) == "-U-U--", Up(emu));
 
@@ -270,7 +278,7 @@ public static class PantographTest
         Check("Page: both buttons in one row", widgets.OfType<ButtonRow>().Single().children.Length == 2);
         Check("Page: every text exists", widgets.All(w => !Label(w).Contains("MISSING")) && switches.All(w => !Show(w.description).Contains("MISSING")));
         Console.WriteLine("   description: " + Show(switches.Single(w => Show(w.displayName) == "其他電聯車").description));
-        Check("Status text", s.Status == "4 款（清單共 5 款）", s.Status);
+        Check("Status text", s.Status == "5 款（清單共 6 款）", s.Status);
         s.Enabled = false;
         void Refresh(IEnumerable<IWidget> all) { foreach (IWidget w in all) { w.Update(); Refresh(w.visibleChildren); } }
         Refresh(widgets);

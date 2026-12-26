@@ -1,6 +1,6 @@
 # All Pantographs Up
 
-A code mod for Cities: Skylines II. In the base game, a fixed train formation with several pantographs raises only the first one. This mod raises all of them and keeps the game's own animation.
+A code mod for Cities: Skylines II. In the base game, a fixed train formation with several pantographs raises only the first one. This mod raises all of them on the trains you choose and keeps the game's own animation.
 
 繁體中文說明：[README.zh-TW.md](README.zh-TW.md)
 
@@ -8,7 +8,11 @@ A code mod for Cities: Skylines II. In the base game, a fixed train formation wi
 
 *Rendered illustration, not an in-game screenshot.*
 
-## Which trains change
+## Choose your trains
+
+**After installing, open Options, select All Pantographs Up and switch on the trains you want.** At first, only the author's trains are switched on: E1000, EMU3000 and EMU900. All other trains stay as in the base game until you switch them on.
+
+## Which trains can be switched on
 
 - Passenger, cargo and metro trains in a fixed formation with two or more pantographs, from the base game and from Paradox Mods. Their pantographs must be able to move.
 - Not trams. Not trains pulled by a locomotive either: the base game already raises all their pantographs.
@@ -17,10 +21,8 @@ Tested in the game with the author's E1000 push-pull train and a 500 Series Shin
 
 ## Options
 
-Open Options and select All Pantographs Up.
-
 - **Enable the mod**: the main switch. While it is off, every train follows the base game, and your choices are kept.
-- **Switch on newly installed trains**: how a train starts that you install later.
+- **Switch on newly installed trains**: trains that you install later start switched on. This option is off at first.
 - **Switch all on** and **Switch all off**: change the whole list at once.
 - **One switch for each train**: trains that share a pantograph car switch together, and the description of the switch names them.
 

@@ -5,17 +5,23 @@
 	<ModId Value="" />
 	<DisplayName Value="All Pantographs Up 全車升弓 [Claude]" />
 	<!-- At most 200 characters. -->
-	<ShortDescription Value="Raises every pantograph of a train, not just the first one. The raising and lowering animation stays. No other mods needed. | 讓列車的集電弓全部升起，不再只升最前面一支，升降動畫照常，不需要其他模組。" />
+	<ShortDescription Value="Raises all pantographs of the trains you choose, not just the first one. Pick your trains in Options. | 讓你指定的列車升起全部集電弓，不再只升最前面一支。訂閱後請到遊戲選項打開想要的列車，升降動畫照常。" />
 	<!-- Not indented on purpose: Paradox Mods shows indented lines as code. -->
 	<LongDescription>
 # All Pantographs Up
 
-In the base game, a fixed train formation with several pantographs raises only the first one and keeps the others down. This code mod raises all of them, and the game's own raising and lowering animation stays. It works for trains from the base game and from Paradox Mods, as long as their pantographs can move.
+In the base game, a fixed train formation with several pantographs raises only the first one and keeps the others down. This code mod raises all of them on the trains you choose, and the game's own raising and lowering animation stays. It works for trains from the base game and from Paradox Mods, as long as their pantographs can move.
+
+### First Step: Choose Your Trains
+
+**After you subscribe, open Options, select All Pantographs Up and switch on the trains you want.** `Switch all on` does it for the whole list with one click.
+
+At first, only the author's trains are switched on: E1000, EMU3000 and EMU900. All other trains look the same as before until you switch them on.
 
 ### What It Changes
 
-- **Affected**: passenger trains, cargo trains and metro trains in a fixed formation with two or more pantographs
-- **Not affected**:
+- **You can switch on**: passenger trains, cargo trains and metro trains in a fixed formation with two or more pantographs
+- **Not in the list**:
   - Trams keep the behavior of the base game.
   - Trains pulled by a locomotive already raise all their pantographs in the base game.
   - Trains with only one pantograph, and trains without any, stay as they are.
@@ -23,13 +29,13 @@ In the base game, a fixed train formation with several pantographs raises only t
 
 ### Highlights
 
-- **Works right away**: All trains are switched on by default. There is nothing to set up.
+- **Only the trains you want**: A train that is switched off behaves exactly as in the base game.
 - **Animation stays**: The mod only tells the game which pantographs to raise. Raising, lowering and following the wire are still done by the game.
 - **Simple options page**: Open Options and select All Pantographs Up.
   - `Enable the mod`: the main switch. Switch it off and every train follows the base game. Your choices are kept and return when you switch it on again.
-  - **One switch for each train**: The page lists every affected train that you have, by its name in the game.
-  - `Switch all on` and `Switch all off`: change the whole list with one click. If you want only a few trains, switch all off first, then switch on the ones you want.
-  - `Switch on newly installed trains`: decides how a train starts that you install later.
+  - **One switch for each train**: The page lists every suitable train that you have, by its name in the game.
+  - `Switch all on` and `Switch all off`: change the whole list with one click.
+  - `Switch on newly installed trains`: trains that you install later start switched on. This option is off at first.
 - **Changes apply at once**: Trains that are already running follow a new setting without a restart.
 - **Light on performance**: The mod works only when a setting or a train asset changes, not in every frame. More raised pantographs in view cost the game a little more, about 0.003 ms per frame for each one, measured outside the game.
 - **Two languages**: English and Traditional Chinese. Other languages show the English text.
@@ -41,13 +47,13 @@ In the base game, a fixed train formation with several pantographs raises only t
 - **Savegames**: The mod stores nothing in your save. After you remove it, trains should go back to one pantograph the next time they set off.
 - **Known limitations**:
   - A pantograph that is modeled as a fixed part of the train cannot move, with or without this mod.
-  - Some trains rely on the rule of the base game to raise only the pantograph that fits the direction of travel. If such a train looks wrong, switch it off in the list.
+  - Some trains rely on the rule of the base game to raise only the pantograph that fits the direction of travel. If such a train looks wrong, leave it switched off.
   - Trains that share the same pantograph car always switch together. The description of the switch names them.
 - **Game version**: made for 1.7.0f1. A later game update may need a new version of the mod.
 
 ### Taiwan Railway Trains by the Same Author
 
-These two trains have moving pantographs and show the effect well:
+These two trains have moving pantographs and are switched on from the start:
 
 - **TRA EMU3000 New Tze-Chiang [Full Interior / Claude]**: https://mods.paradoxplaza.com/mods/173443/Windows
 - **TRA EMU900 Local Train [Full Interior / Claude]**: https://mods.paradoxplaza.com/mods/174028/Windows
@@ -69,12 +75,18 @@ Other trains:
 
 # 全車升弓
 
-原版遊戲裡，固定編組的列車就算有好幾支集電弓，也只會升起最前面那一支，其他的都收著。這個程式模組讓全車的集電弓一起升起，遊戲原本的升降動畫照常。原版列車和 Paradox Mods 上的列車都適用，只要集電弓本身會動。
+原版遊戲裡，固定編組的列車就算有好幾支集電弓，也只會升起最前面那一支，其他的都收著。這個程式模組讓你指定的列車升起全部集電弓，遊戲原本的升降動畫照常。原版列車和 Paradox Mods 上的列車都適用，只要集電弓本身會動。
+
+### 第一步：選擇列車
+
+**訂閱後，請打開遊戲選項，選「全車升弓」，再打開想要的列車。** 按 `全部打開` 可以一次打開整份清單。
+
+一開始只有作者的列車是打開的：E1000、EMU3000 和 EMU900。其他列車在你打開之前，看起來和以前一樣。
 
 ### 會改變什麼
 
-- **會受影響**：有兩支以上集電弓的固定編組客運列車、貨運列車和地鐵列車
-- **不受影響**：
+- **可以打開**：有兩支以上集電弓的固定編組客運列車、貨運列車和地鐵列車
+- **不在清單裡**：
   - 路面電車維持原版的行為。
   - 機車頭牽引的列車，原版就會升起全部的集電弓。
   - 只有一支集電弓或沒有集電弓的列車，維持原樣。
@@ -82,13 +94,13 @@ Other trains:
 
 ### 模組主打特色
 
-- **裝了就有效果**：預設套用所有列車，不用另外設定。
+- **只改你要的列車**：沒有打開的列車，行為和原版完全一樣。
 - **保留升降動畫**：模組只告訴遊戲哪些集電弓要升起，升降和貼合電線的動作仍由遊戲處理。
 - **簡單的設定頁**：打開遊戲選項，選「全車升弓」。
   - `啟用模組`：總開關。關閉後，所有列車都照原版。選好的列車會保留，再打開就會恢復。
   - **每款列車一個開關**：頁面會列出你有的所有適用列車，並顯示遊戲裡的車名。
-  - `全部打開`和`全部關閉`：按一下就改變整份清單。如果只想讓少數幾款升弓，可以先全部關閉，再打開想要的列車。
-  - `新安裝的列車自動打開`：決定之後新裝的列車一開始是開還是關。
+  - `全部打開`和`全部關閉`：按一下就改變整份清單。
+  - `新安裝的列車自動打開`：打開後，之後新裝的列車一開始就是打開的。這個選項預設關閉。
 - **馬上生效**：改了設定，正在跑的列車會直接跟著變，不用重開遊戲。
 - **幾乎不影響性能**：只有設定或列車資產改變時才會動作，不是每一幀都在算。畫面裡升起的集電弓變多，遊戲本身的計算會多一點，每多一支約 0.003 ms／幀，這是在遊戲外測得的數字。
 - **兩種語言**：英文和繁體中文，其他語言會顯示英文。
@@ -100,13 +112,13 @@ Other trains:
 - **存檔**：模組不會在存檔裡寫入任何資料。移除之後，列車下次出發時應該就會恢復成只升一支。
 - **已知限制**：
   - 集電弓如果是和車體做在一起的固定造型，不管有沒有裝模組都不會動。
-  - 有些列車靠原版的規則，只升起符合行駛方向的那一支。這種車如果看起來不對，請在清單裡關掉那一款。
+  - 有些列車靠原版的規則，只升起符合行駛方向的那一支。這種車如果看起來不對，請不要打開那一款。
   - 共用同一種集電弓車廂的列車會一起切換，開關的說明會列出是哪幾款。
 - **遊戲版本**：為 1.7.0f1 製作。之後遊戲更新，模組可能也要跟著更新。
 
 ### 同作者的台鐵列車模組
 
-這兩款的集電弓會動，最能看出效果：
+這兩款的集電弓會動，而且一開始就是打開的：
 
 - **TRA EMU3000 台鐵新自強號 [內裝版 / Claude]**：https://mods.paradoxplaza.com/mods/173443/Windows
 - **TRA EMU900 台鐵區間車 [內裝版 / Claude]**：https://mods.paradoxplaza.com/mods/174028/Windows
