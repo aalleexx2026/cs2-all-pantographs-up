@@ -7,7 +7,6 @@ setlocal
 cd /d "%~dp0.."
 set "CONFIG=Properties\PublishConfiguration.xml"
 set "PACKAGE=bin\package\AllPantographsUp"
-set "GAMEDATA=%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II"
 
 for %%F in ("%CONFIG%" "%PACKAGE%\AllPantographsUp.dll" "docs\images\cover.jpg" "docs\images\before-after.jpg") do (
 	if not exist %%F (
@@ -29,8 +28,6 @@ if not exist "%TOOL%" (
 	goto failed
 )
 
-if not defined CSII_PDXCACHEPATH set "CSII_PDXCACHEPATH=%GAMEDATA%\.pdxsdk"
-if not defined CSII_PDXMODSPATH set "CSII_PDXMODSPATH=%GAMEDATA%\.cache\Mods"
 rem ModPublisher.exe is made for .NET 6; this lets it use a newer .NET as well.
 set "DOTNET_ROLL_FORWARD=Major"
 
@@ -71,13 +68,15 @@ echo.
 echo   %COMMAND%: All Pantographs Up
 echo   Uploader: %TOOL%
 echo   A new mod starts as Hidden. Only you can see it until you change its visibility.
+echo   The uploader shows the e-mail address of your Paradox account. Cover it before you share a picture of this window.
 echo.
 set "ANSWER="
 set /p "ANSWER=Type YES to upload to Paradox Mods now: "
 if /i not "%ANSWER%"=="YES" goto cancelled
 
 "%TOOL%" %COMMAND% "%CD%\%CONFIG%" -c "%CD%\%PACKAGE%" -v
-if errorlevel 1 (
+rem The uploader returns -1 for every error, which "if errorlevel 1" would not notice.
+if not "%ERRORLEVEL%"=="0" (
 	echo.
 	echo The upload FAILED. The lines above say why.
 	if "%COMMAND%"=="Publish" echo If they contain "Mod published with Id=", the mod was made anyway. Write the number down and do not start this again.
