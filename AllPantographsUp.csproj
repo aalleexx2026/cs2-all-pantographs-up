@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net48</TargetFramework>
+		<LangVersion>9.0</LangVersion>
+		<AssemblyName>AllPantographsUp</AssemblyName>
+		<RootNamespace>AllPantographsUp</RootNamespace>
+		<Version>1.0.0</Version>
+		<Configuration>Release</Configuration>
+		<DebugType>none</DebugType>
+		<PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+		<EnableDefaultItems>false</EnableDefaultItems>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<!-- Exactly what is uploaded to Paradox Mods. -->
+		<OutputPath>bin\package\AllPantographsUp\</OutputPath>
+		<GenerateDependencyFile>false</GenerateDependencyFile>
+	</PropertyGroup>
+
+	<!-- Cities2_Data\Managed of the installed game; only read. The game's modding toolchain sets CSII_MANAGEDPATH, but it is
+	     not needed: `dotnet build -p:ManagedPath="..."` works without it. -->
+	<PropertyGroup Condition="'$(ManagedPath)' == ''">
+		<ManagedPath>$(CSII_MANAGEDPATH)</ManagedPath>
+		<ManagedPath Condition="'$(ManagedPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Cities Skylines II\Cities2_Data\Managed</ManagedPath>
+	</PropertyGroup>
+
+	<Target Name="CheckManagedPath" BeforeTargets="ResolveAssemblyReferences">
+		<Error Condition="!Exists('$(ManagedPath)\Game.dll')" Text="Game.dll was not found in '$(ManagedPath)'. Build with -p:ManagedPath=&quot;...\Cities Skylines II\Cities2_Data\Managed&quot;." />
+	</Target>
+
+	<ItemGroup>
+		<Compile Include="src\*.cs" />
+		<EmbeddedResource Include="src\Localization\*.json" LogicalName="Localization.%(Filename).json" WithCulture="false" />
+		<!-- The GPL and the MIT License ask for these texts next to the DLL. -->
+		<None Include="LICENSE;COPYING-EXCEPTION.md;THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+		<Reference Include="Game;Colossal.Core;Colossal.IO.AssetDatabase;Colossal.Localization;Colossal.Logging;Colossal.UI.Binding;Newtonsoft.Json;Unity.Burst;Unity.Collections;Unity.Entities;Unity.Mathematics;UnityEngine.CoreModule">
+			<HintPath>$(ManagedPath)\%(Identity).dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Publish>
+	<!-- Read by the game's ModPublisher.exe, see tools/publish.bat. A build never publishes anything.
+	     The first upload prints the number of the new mod. Write it here, or the next upload makes a second mod. -->
+	<ModId Value="" />
+	<DisplayName Value="All Pantographs Up 全車升弓 [Claude]" />
+	<!-- At most 200 characters. -->
+	<ShortDescription Value="Raises every pantograph of a train, not just the first one. The raising and lowering animation stays. No other mods needed. | 讓列車的集電弓全部升起，不再只升最前面一支，升降動畫照常，不需要其他模組。" />
+	<!-- Not indented on purpose: Paradox Mods shows indented lines as code. -->
+	<LongDescription>
+# All Pantographs Up
+
+In the base game, a fixed train formation with several pantographs raises only the first one and keeps the others down. This code mod raises all of them, and the game's own raising and lowering animation stays. It works for trains from the base game and from Paradox Mods, as long as their pantographs can move.
+
+### What It Changes
+
+- **Affected**: passenger trains, cargo trains and metro trains in a fixed formation with two or more pantographs
+- **Not affected**:
+  - Trams keep the behavior of the base game.
+  - Trains pulled by a locomotive already raise all their pantographs in the base game.
+  - Trains with only one pantograph, and trains without any, stay as they are.
+- **Tested with**: the author's E1000 push-pull train and a 500 Series Shinkansen by another author
+
+### Highlights
+
+- **Works right away**: All trains are switched on by default. There is nothing to set up.
+- **Animation stays**: The mod only tells the game which pantographs to raise. Raising, lowering and following the wire are still done by the game.
+- **Simple options page**: Open Options and select All Pantographs Up.
+  - `Enable the mod`: the main switch. Switch it off and every train follows the base game. Your choices are kept and return when you switch it on again.
+  - **One switch for each train**: The page lists every affected train that you have, by its name in the game.
+  - `Switch all on` and `Switch all off`: change the whole list with one click. If you want only a few trains, switch all off first, then switch on the ones you want.
+  - `Switch on newly installed trains`: decides how a train starts that you install later.
+- **Changes apply at once**: Trains that are already running follow a new setting without a restart.
+- **Light on performance**: The mod works only when a setting or a train asset changes, not in every frame. More raised pantographs in view cost the game a little more, about 0.003 ms per frame for each one, measured outside the game.
+- **Two languages**: English and Traditional Chinese. Other languages show the English text.
+
+### Usage Notes
+
+- **No other mods required**: The mod uses no Harmony patches.
+- **Train ReDoor** (Paradox Mods ID `164831`) is not needed. It only handles doors, so both mods can be used together.
+- **Savegames**: The mod stores nothing in your save. After you remove it, trains should go back to one pantograph the next time they set off.
+- **Known limitations**:
+  - A pantograph that is modeled as a fixed part of the train cannot move, with or without this mod.
+  - Some trains rely on the rule of the base game to raise only the pantograph that fits the direction of travel. If such a train looks wrong, switch it off in the list.
+  - Trains that share the same pantograph car always switch together. The description of the switch names them.
+- **Game version**: made for 1.7.0f1. A later game update may need a new version of the mod.
+
+### Taiwan Railway Trains by the Same Author
+
+These two trains have moving pantographs and show the effect well:
+
+- **TRA EMU3000 New Tze-Chiang [Full Interior / Claude]**: https://mods.paradoxplaza.com/mods/173443/Windows
+- **TRA EMU900 Local Train [Full Interior / Claude]**: https://mods.paradoxplaza.com/mods/174028/Windows
+
+Other trains:
+
+- **TRA EMU3000 New Tze-Chiang [Full Interior / Gemini]**: https://mods.paradoxplaza.com/mods/172867/Windows
+- **TRA EMU3000 New Tze-Chiang [Lite / Gemini]**: https://mods.paradoxplaza.com/mods/172872/Windows
+
+### Source Code, AI Disclosure &amp; Disclaimer
+
+- **Source code**: published under the GNU GPL version 3: https://github.com/aalleexx2026/cs2-all-pantographs-up
+- **AI disclosure**: The code, the images and the descriptions were made with the help of Claude Opus 5.6 by Anthropic. The author directed the work and tested the mod in the game.
+- **Unofficial work**: This is a free fan creation. It is not affiliated with or endorsed by Paradox Interactive, Colossal Order or Taiwan Railway. All trademarks belong to their owners.
+- **Pictures**: The cover and the comparison are rendered illustrations, not in-game screenshots.
+- **Reporting issues**: Please post in this mod's discussion thread. Include the name of the train, a screenshot and the file `AllPantographsUp.log` from the game's `Logs` folder.
+
+---
+
+# 全車升弓
+
+原版遊戲裡，固定編組的列車就算有好幾支集電弓，也只會升起最前面那一支，其他的都收著。這個程式模組讓全車的集電弓一起升起，遊戲原本的升降動畫照常。原版列車和 Paradox Mods 上的列車都適用，只要集電弓本身會動。
+
+### 會改變什麼
+
+- **會受影響**：有兩支以上集電弓的固定編組客運列車、貨運列車和地鐵列車
+- **不受影響**：
+  - 路面電車維持原版的行為。
+  - 機車頭牽引的列車，原版就會升起全部的集電弓。
+  - 只有一支集電弓或沒有集電弓的列車，維持原樣。
+- **實測過的列車**：作者的 E1000 推拉式列車，以及其他作者的 500 系新幹線
+
+### 模組主打特色
+
+- **裝了就有效果**：預設套用所有列車，不用另外設定。
+- **保留升降動畫**：模組只告訴遊戲哪些集電弓要升起，升降和貼合電線的動作仍由遊戲處理。
+- **簡單的設定頁**：打開遊戲選項，選「全車升弓」。
+  - `啟用模組`：總開關。關閉後，所有列車都照原版。選好的列車會保留，再打開就會恢復。
+  - **每款列車一個開關**：頁面會列出你有的所有適用列車，並顯示遊戲裡的車名。
+  - `全部打開`和`全部關閉`：按一下就改變整份清單。如果只想讓少數幾款升弓，可以先全部關閉，再打開想要的列車。
+  - `新安裝的列車自動打開`：決定之後新裝的列車一開始是開還是關。
+- **馬上生效**：改了設定，正在跑的列車會直接跟著變，不用重開遊戲。
+- **幾乎不影響性能**：只有設定或列車資產改變時才會動作，不是每一幀都在算。畫面裡升起的集電弓變多，遊戲本身的計算會多一點，每多一支約 0.003 ms／幀，這是在遊戲外測得的數字。
+- **兩種語言**：英文和繁體中文，其他語言會顯示英文。
+
+### 使用提醒
+
+- **不需要其他模組**：沒有使用 Harmony 修補。
+- **Train ReDoor**（Paradox Mods ID `164831`）不是必要的。它只管車門，兩個模組可以一起用。
+- **存檔**：模組不會在存檔裡寫入任何資料。移除之後，列車下次出發時應該就會恢復成只升一支。
+- **已知限制**：
+  - 集電弓如果是和車體做在一起的固定造型，不管有沒有裝模組都不會動。
+  - 有些列車靠原版的規則，只升起符合行駛方向的那一支。這種車如果看起來不對，請在清單裡關掉那一款。
+  - 共用同一種集電弓車廂的列車會一起切換，開關的說明會列出是哪幾款。
+- **遊戲版本**：為 1.7.0f1 製作。之後遊戲更新，模組可能也要跟著更新。
+
+### 同作者的台鐵列車模組
+
+這兩款的集電弓會動，最能看出效果：
+
+- **TRA EMU3000 台鐵新自強號 [內裝版 / Claude]**：https://mods.paradoxplaza.com/mods/173443/Windows
+- **TRA EMU900 台鐵區間車 [內裝版 / Claude]**：https://mods.paradoxplaza.com/mods/174028/Windows
+
+其他列車：
+
+- **TRA EMU3000 台鐵新自強號 [內裝版 / Gemini]**：https://mods.paradoxplaza.com/mods/172867/Windows
+- **TRA EMU3000 台鐵新自強號 [輕量版 / Gemini]**：https://mods.paradoxplaza.com/mods/172872/Windows
+
+### 原始碼、AI 製作聲明與版權備註
+
+- **原始碼**：以 GNU GPL 第 3 版公開：https://github.com/aalleexx2026/cs2-all-pantographs-up
+- **AI 製作聲明**：程式、圖片和說明文字由 Anthropic 的 Claude Opus 5.6 協助製作，製作方向與實機測試由作者本人負責。
+- **非官方作品**：本模組是玩家自製的免費作品，與 Paradox Interactive、Colossal Order、國營臺灣鐵路公司沒有任何關係，也未經其背書。所有商標屬於各自的權利人。
+- **圖片**：封面和對照圖是電腦算圖，不是遊戲截圖。
+- **問題回報**：請在本模組的討論串留言，並附上列車名稱、截圖，以及遊戲 `Logs` 資料夾裡的 `AllPantographsUp.log`。
+	</LongDescription>
+	<!-- At most 1,000 characters. -->
+	<Disclosure>
+This mod was created with the help of Claude Opus 5.6, an AI model by Anthropic.
+
+AI-assisted parts: the C# source code, the offline tests, the texts of the options page in English and Traditional Chinese, the cover image, the comparison image and the descriptions. The images were rendered with Blender from the author's own EMU900 train model, which was also made with the help of Claude.
+
+Human work: the author came up with the idea, decided how the mod should behave, chose the default settings and the license, installed the mod and tested it in the game before release.
+
+The mod contains no AI features and connects to no online service. The complete source code is public, so everybody can check it.
+	</Disclosure>
+	<!-- A wrong path is no error: the publisher then uploads a picture of its own. tools/publish.bat checks the files first. -->
+	<Thumbnail Value="docs/images/cover.jpg" />
+	<Screenshot Value="docs/images/before-after.jpg" />
+	<Tag Value="Code Mod" />
+	<ModVersion Value="1.0.0" />
+	<GameVersion Value="1.7.*" />
+	<ChangeLog Value="First public release. | 第一個公開版本。" />
+	<!-- The repository must be public before the mod is. -->
+	<ExternalLink Type="github" Url="https://github.com/aalleexx2026/cs2-all-pantographs-up" />
+</Publish>

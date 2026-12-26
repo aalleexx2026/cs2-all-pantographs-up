@@ -1,0 +1,7 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+# Copies of game files, made by tests/offline/run.sh. Never commit them.
+tests/offline/run/

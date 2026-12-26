@@ -1,0 +1,18 @@
+{
+	"Title": "All Pantographs Up",
+	"Enabled": "Enable the mod",
+	"EnabledDescription": "Main switch. Off: every train raises only its first pantograph, as in the base game. Your choices below are kept and return when you switch the mod on again.",
+	"Status": "Trains with all pantographs up",
+	"StatusDescription": "How many of the trains in the list below raise all their pantographs right now.",
+	"StatusValue": "{0} of {1}",
+	"NoTrains": "No fixed formation with two or more pantographs was found",
+	"NewTrains": "Switch on newly installed trains",
+	"NewTrainsDescription": "On: a train that you install later starts with all pantographs up. Off: it follows the base game until you switch it on in the list. Trains that are already in the list do not change.",
+	"Trains": "Trains",
+	"AllOn": "Switch all on",
+	"AllOnDescription": "All trains in the list raise all their pantographs.",
+	"AllOff": "Switch all off",
+	"AllOffDescription": "All trains in the list raise only the first pantograph, as in the base game. Handy if you want only a few trains: switch all off, then switch on the ones you want.",
+	"TrainDescription": "On: this train raises all its pantographs. Off: only the first one, as in the base game. Asset name: {0}",
+	"Linked": ". Shares pantograph cars with these trains, so they always switch together: {0}"
+}
