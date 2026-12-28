@@ -32,9 +32,6 @@ namespace AllPantographsUp
         // Not allowed in the name of a prefab's file, so no name contains it.
         private const char kSeparator = '|';
 
-        /// <summary>The author's trains are switched on at first. Only the start of the name counts, so that a new version of a train with a new name works at once.</summary>
-        private static readonly string[] kAuthorsTrains = { "E1000", "EMU3000", "EMU900" };
-
         private readonly PantographSystem m_System;
         private readonly SortedSet<string> m_On = new SortedSet<string>(StringComparer.Ordinal);
         private readonly SortedSet<string> m_Off = new SortedSet<string>(StringComparer.Ordinal);
@@ -55,7 +52,7 @@ namespace AllPantographsUp
             ? Text(kNoTrainsId, "-")
             : string.Format(CultureInfo.InvariantCulture, Text(kStatusId, "{0} / {1}"), Trains.Count(RaisesAll), Trains.Count);
 
-        /// <summary>The position of a switch that the player has not touched, except for the author's trains.</summary>
+        /// <summary>The position of a switch that the player has not touched. Off at first, so the mod changes no train on its own.</summary>
         [SettingsUISection(kMod)]
         [SettingsUISetter(typeof(PantographSettings), nameof(ChangeNewTrains))]
         [SettingsUIDisableByCondition(typeof(PantographSettings), nameof(IsOff))]
@@ -124,19 +121,14 @@ namespace AllPantographsUp
         /// <summary>The position of the train's switch, also while the mod is off.</summary>
         internal bool IsOn(TrainInfo train)
         {
-            return Together(train).Any(m_On.Contains) || (StartsOn(train) && !Together(train).Any(m_Off.Contains));
-        }
-
-        private bool StartsOn(TrainInfo train)
-        {
-            return NewTrains || Together(train).Any(name => kAuthorsTrains.Any(start => name.StartsWith(start, StringComparison.OrdinalIgnoreCase)));
+            return Together(train).Any(m_On.Contains) || (NewTrains && !Together(train).Any(m_Off.Contains));
         }
 
         internal void Choose(TrainInfo train, bool on)
         {
             m_On.ExceptWith(Together(train));
             m_Off.ExceptWith(Together(train));
-            if (on != StartsOn(train))
+            if (on != NewTrains)
                 (on ? m_On : m_Off).UnionWith(Together(train));
         }
 

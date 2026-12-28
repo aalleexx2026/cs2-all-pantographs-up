@@ -10,14 +10,14 @@ A code mod for Cities: Skylines II. In the base game, a fixed train formation wi
 
 ## Choose your trains
 
-**After installing, open Options, select All Pantographs Up and switch on the trains you want.** At first, only the author's trains are switched on: E1000, EMU3000 and EMU900. All other trains stay as in the base game until you switch them on.
+**After installing, open Options, select All Pantographs Up and switch on the trains you want.** The mod switches no train on for you. Until you choose one, all trains stay as in the base game.
 
 ## Which trains can be switched on
 
 - Passenger, cargo and metro trains in a fixed formation with two or more pantographs, from the base game and from Paradox Mods. Their pantographs must be able to move.
 - Not trams. Not trains pulled by a locomotive either: the base game already raises all their pantographs.
 
-Tested in the game with the author's E1000 push-pull train and a 500 Series Shinkansen by another author.
+Tested in the game with the author's own EMU3000, EMU900 and E1000 push-pull (PP Tze-Chiang) trains.
 
 ## Options
 
@@ -26,7 +26,7 @@ Tested in the game with the author's E1000 push-pull train and a 500 Series Shin
 - **Switch all on** and **Switch all off**: change the whole list at once.
 - **One switch for each train**: trains that share a pantograph car switch together, and the description of the switch names them.
 
-Changes apply at once, also to trains that are already running.
+A change may not show right away. A running train may keep its old state until something changes, for example until its next stop at a station.
 
 ## Install
 
@@ -38,7 +38,7 @@ Use only one of the two. With both, the game finds the mod twice.
 
 ## How it works
 
-`TransportTrainAISystem.UpdatePantograph` goes through a train from front to rear and stops raising pantographs after the first car whose prefab has the flag `TrainFlags.MultiUnit`. In version 1.7.0f1, the game reads that flag nowhere else. [`PantographSystem`](src/PantographSystem.cs) clears it on the pantograph cars of the chosen trains and refreshes the trains that are already running. The game does the rest.
+`TransportTrainAISystem.UpdatePantograph` goes through a train from front to rear and stops raising pantographs after the first car whose prefab has the flag `TrainFlags.MultiUnit`. In version 1.7.0f1, the game reads that flag nowhere else. [`PantographSystem`](src/PantographSystem.cs) clears it on the pantograph cars of the chosen trains and updates the trains that are in the city at that moment. The game does the rest. It decides again whenever a train gets its next path, usually when it leaves a station, or turns round. Trains from a save keep the state that was saved until then.
 
 - There are no Harmony patches.
 - The system works only when a train asset or a setting changes. In every other frame it does one check and returns.
