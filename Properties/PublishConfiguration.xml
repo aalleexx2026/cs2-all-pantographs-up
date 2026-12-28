@@ -2,7 +2,7 @@
 <Publish>
 	<!-- Read by the game's ModPublisher.exe, see tools/publish.bat. A build never publishes anything.
 	     The first upload prints the number of the new mod. Write it here, or the next upload makes a second mod. -->
-	<ModId Value="" />
+	<ModId Value="174882" />
 	<DisplayName Value="All Pantographs Up 全車升弓 [Claude]" />
 	<!-- At most 200 characters. -->
 	<ShortDescription Value="Raises all pantographs of the trains you choose, not just the first one. Pick your trains in Options. | 讓你指定的列車升起全部集電弓，不再只升最前面一支。訂閱後請到遊戲選項打開想要的列車，升降動畫照常。" />
