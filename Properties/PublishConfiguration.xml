@@ -3,9 +3,9 @@
 	<!-- Read by the game's ModPublisher.exe, see tools/publish.bat. A build never publishes anything.
 	     The first upload prints the number of the new mod. Write it here, or the next upload makes a second mod. -->
 	<ModId Value="174882" />
-	<DisplayName Value="All Pantographs Up 全車升弓 [Claude]" />
+	<DisplayName Value="All Pantographs Up 全車升弓 集電弓 受電弓 Train [Claude]" />
 	<!-- At most 200 characters. -->
-	<ShortDescription Value="Raises all pantographs of the trains you choose, not just the first one. Pick your trains in Options. | 讓你指定的列車升起全部集電弓，不再只升最前面一支。訂閱後請到遊戲選項打開想要的列車，升降動畫照常。" />
+	<ShortDescription Value="Raise all pantographs on a train, not just one. For multiple-unit, high-speed &amp; metro trains. Choose trains in Options. | 讓火車、高鐵、地鐵列車的多支集電弓（受電弓）同時升起，不再只升一支。請到遊戲選項打開想要的列車。" />
 	<!-- Not indented on purpose: Paradox Mods shows indented lines as code. -->
 	<LongDescription>
 # All Pantographs Up
@@ -111,6 +111,12 @@ The mod switches no train on for you. Until you choose one, all trains look the 
 - **非官方作品**：本模組是玩家自製的免費作品，與 Paradox Interactive、Colossal Order、國營臺灣鐵路公司沒有任何關係，也未經其背書。所有商標屬於各自的權利人。
 - **圖片**：封面和對照圖是電腦算圖，不是遊戲截圖。
 - **問題回報**：請在本模組的討論串留言，並附上列車名稱、截圖，以及遊戲 `Logs` 資料夾裡的 `AllPantographsUp.log`。
+
+### Keywords / 搜尋關鍵字
+
+Cities: Skylines II (CS2) train pantograph mod, raise all pantographs, multiple pantographs, only one pantograph raised, EMU, high-speed rail, metro, catenary, overhead line
+
+都市天際線2 集電弓模組、全車升弓、多弓同時升起、雙弓、只升一支集電弓、受電弓、電聯車、高鐵、地鐵、架線、パンタグラフ
 	</LongDescription>
 	<!-- At most 1,000 characters. -->
 	<Disclosure>
