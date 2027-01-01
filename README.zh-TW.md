@@ -2,6 +2,8 @@
 
 Cities: Skylines II 的程式模組。原版遊戲裡，固定編組的列車就算有好幾支集電弓，也只會升起最前面那一支。這個模組讓你指定的列車升起全部集電弓，遊戲原本的升降動畫照常。
 
+**下載：[Paradox Mods 的「全車升弓」模組頁](https://mods.paradoxplaza.com/mods/174882/Windows)**（模組編號 174882）
+
 English: [README.md](README.md)
 
 ![上面是原版，只升一支；下面裝了模組，全部升起。電腦算圖。](docs/images/before-after.jpg)
@@ -30,7 +32,7 @@ English: [README.md](README.md)
 
 ## 安裝
 
-在 Paradox Mods 訂閱就可以。要手動安裝的話，先關閉遊戲，再把整個 `AllPantographsUp` 資料夾複製到
+在 [Paradox Mods](https://mods.paradoxplaza.com/mods/174882/Windows) 訂閱就可以。要手動安裝的話，先關閉遊戲，再把整個 `AllPantographsUp` 資料夾複製到
 
 `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods\`
 
@@ -84,3 +86,9 @@ bash tests/offline/run.sh "/path/to/Cities Skylines II/Cities2_Data/Managed"
 程式碼、圖片和文字由 Anthropic 的 Claude 協助製作，製作方向與遊戲內測試由作者本人負責。
 
 這是玩家自製的非官方作品，與 Paradox Interactive、Colossal Order、國營臺灣鐵路公司沒有任何關係，也未經其背書。所有商標屬於各自的權利人。
+
+## 搜尋關鍵字
+
+都市天際線2 集電弓模組、全車升弓、多弓同時升起、雙弓、只升一支集電弓、受電弓、電聯車、高鐵、地鐵、架線、パンタグラフ
+
+Cities: Skylines II (CS2) train pantograph mod, raise all pantographs, multiple pantographs, only one pantograph raised, EMU, high-speed rail, metro, catenary, overhead line

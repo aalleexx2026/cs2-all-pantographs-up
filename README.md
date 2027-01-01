@@ -2,6 +2,8 @@
 
 A code mod for Cities: Skylines II. In the base game, a fixed train formation with several pantographs raises only the first one. This mod raises all of them on the trains you choose and keeps the game's own animation.
 
+**Download: [All Pantographs Up on Paradox Mods](https://mods.paradoxplaza.com/mods/174882/Windows)** (mod ID 174882)
+
 繁體中文說明：[README.zh-TW.md](README.zh-TW.md)
 
 ![Top: base game, one pantograph up. Bottom: with the mod, all pantographs up. Rendered illustration.](docs/images/before-after.jpg)
@@ -30,7 +32,7 @@ A change may not show right away. A running train may keep its old state until s
 
 ## Install
 
-Subscribe on Paradox Mods. To install by hand, close the game and copy the whole folder `AllPantographsUp` into
+Subscribe on [Paradox Mods](https://mods.paradoxplaza.com/mods/174882/Windows). To install by hand, close the game and copy the whole folder `AllPantographsUp` into
 
 `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods\`
 
@@ -84,3 +86,9 @@ The code is free software under the [GNU General Public License, version 3 only]
 The code, the images and the texts were made with the help of Claude by Anthropic. The author directed the work and tested the mod in the game.
 
 This is an unofficial fan creation. It is not affiliated with or endorsed by Paradox Interactive, Colossal Order or Taiwan Railway. All trademarks belong to their owners.
+
+## Keywords
+
+Cities: Skylines II (CS2) train pantograph mod, raise all pantographs, multiple pantographs, only one pantograph raised, EMU, high-speed rail, metro, catenary, overhead line
+
+都市天際線2 集電弓模組、全車升弓、多弓同時升起、雙弓、只升一支集電弓、受電弓、電聯車、高鐵、地鐵、架線、パンタグラフ
